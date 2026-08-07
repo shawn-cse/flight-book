@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <meta content="A responsive flight reservation demo with route search, pricing, passenger details, and booking confirmation history." name="description"/>
+  <meta content="shawn-cse" name="author"/>
+  <title>
+   FlightBook
+  </title>
+  <link href="assets/css/styles.css" rel="stylesheet"/>
+  <meta content="#eef7ff" name="theme-color"/>
+ </head>
+ <body class="project-flightbook mode-travel">
+  <!-- FlightBook interface — custom layout and visual system -->
+  <!-- FlightBook interface — custom layout and visual system -->
+  <div class="app-shell" data-project="flightbook">
+   <aside class="sidebar">
+    <a class="brand" href="#">
+     <span class="brand-mark">
+      FB
+     </span>
+     <span>
+      FlightBook
+     </span>
+    </a>
+    <nav class="nav">
+     <a class="active" href="#dashboard">
+      <span>
+       ⌂
+      </span>
+      Dashboard
+     </a>
+     <a class="" href="#workspace">
+      <span>
+       ◫
+      </span>
+      Workspace
+     </a>
+     <a class="" href="#reports">
+      <span>
+       ⌁
+      </span>
+      Reports
+     </a>
+     <a class="" href="#settings">
+      <span>
+       ⚙
+      </span>
+      Settings
+     </a>
+    </nav>
+    <div class="sidebar-footer">
+     Built by
+     <strong>
+      shawn-cse
+     </strong>
+     <br/>
+     shawnazd@gmail.com
+    </div>
+   </aside>
+   <main class="main">
+    <header class="topbar">
+     <div class="top-actions">
+      <button aria-label="Open menu" class="btn btn-ghost btn-sm mobile-menu" id="menuBtn">
+       ☰
+      </button>
+      <h1>
+       FlightBook
+      </h1>
+     </div>
+     <div class="top-actions">
+      <span class="pill hide-mobile">
+       FlightBook / Professional UI
+      </span>
+      <a class="btn btn-ghost btn-sm hide-mobile" href="https://github.com/shawn-cse" rel="noreferrer" target="_blank">
+       GitHub
+      </a>
+     </div>
+    </header>
+    <div class="content">
+     <section class="hero" id="dashboard">
+      <div>
+       <div class="eyebrow">
+        Professional rebuild
+       </div>
+       <h2>
+        FlightBook
+       </h2>
+       <p>
+        Search routes, compare available flights, capture passenger details, and save booking confirmations.
+       </p>
+      </div>
+      <div class="hero-badge">
+       FB
+      </div>
+     </section>
+     <section class="section">
+      <div class="grid stats">
+       <article class="card stat">
+        <div>
+         <span class="label">
+          Available routes
+         </span>
+         <strong id="routeCount">
+          6
+         </strong>
+         <small class="muted">
+          Demo schedule
+         </small>
+        </div>
+        <span class="stat-icon">
+         ✈
+        </span>
+       </article>
+       <article class="card stat">
+        <div>
+         <span class="label">
+          Bookings
+         </span>
+         <strong id="bookingCount">
+          0
+         </strong>
+         <small class="muted">
+          Saved locally
+         </small>
+        </div>
+        <span class="stat-icon">
+         ▤
+        </span>
+       </article>
+       <article class="card stat">
+        <div>
+         <span class="label">
+          Travellers
+         </span>
+         <strong id="travellerCount">
+          0
+         </strong>
+         <small class="muted">
+          Confirmed
+         </small>
+        </div>
+        <span class="stat-icon">
+         ●
+        </span>
+       </article>
+       <article class="card stat">
+        <div>
+         <span class="label">
+          Next trip
+         </span>
+         <strong id="nextTrip">
+          —
+         </strong>
+         <small class="muted">
+          Upcoming
+         </small>
+        </div>
+        <span class="stat-icon">
+         →
+        </span>
+       </article>
+      </div>
+     </section>
+     <section class="section" id="workspace">
+      <article class="card">
+       <form class="form-grid" id="flightSearch">
+        <div class="field">
+         <label>
+          From
+         </label>
+         <select class="select" id="fromCity">
+          <option>
+           Singapore
+          </option>
+          <option>
+           Dhaka
+          </option>
+          <option>
+           Copenhagen
+          </option>
+          <option>
+           Dubai
+          </option>
+         </select>
+        </div>
+        <div class="field">
+         <label>
+          To
+         </label>
+         <select class="select" id="toCity">
+          <option>
+           Dhaka
+          </option>
+          <option>
+           Singapore
+          </option>
+          <option>
+           Copenhagen
+          </option>
+          <option>
+           Dubai
+          </option>
+         </select>
+        </div>
+        <div class="field">
+         <label>
+          Departure
+         </label>
+         <input class="input" id="departDate" type="date"/>
+        </div>
+        <div class="field">
+         <label>
+          Passengers
+         </label>
+         <input class="input" id="passengers" max="9" min="1" type="number" value="1"/>
+        </div>
+        <button class="btn btn-primary">
+         Search flights
+        </button>
+       </form>
+      </article>
+      <div class="stack section" id="flightResults">
+      </div>
+     </section>
+     <section class="section" id="reports">
+      <div class="grid two-col">
+       <article class="card">
+        <h3>
+         Passenger details
+        </h3>
+        <form class="stack" id="bookingForm">
+         <input id="selectedFlight" type="hidden"/>
+         <div class="form-grid">
+          <div class="field">
+           <label>
+            Full name
+           </label>
+           <input class="input" id="passengerName" required=""/>
+          </div>
+          <div class="field">
+           <label>
+            Email
+           </label>
+           <input class="input" id="passengerEmail" required="" type="email"/>
+          </div>
+         </div>
+         <div class="notice" id="bookingChoice">
+          Select a flight before booking.
+         </div>
+         <button class="btn btn-secondary">
+          Confirm booking
+         </button>
+        </form>
+       </article>
+       <article class="card">
+        <h3>
+         Recent bookings
+        </h3>
+        <div class="list" id="bookingList">
+        </div>
+       </article>
+      </div>
+     </section>
+    </div>
+    <footer class="footer">
+     © 2026 shawn-cse · shawnazd@gmail.com · Responsive and GitHub Pages ready
+    </footer>
+   </main>
+  </div>
+  <div class="toast" id="toast" role="status">
+  </div>
+  <script src="assets/js/app.js">
+  </script>
+ </body>
+</html>
